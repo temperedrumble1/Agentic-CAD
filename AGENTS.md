@@ -59,6 +59,16 @@ Ninguna geometría se dibuja "porque sí". Cada forma, sección, perfil, altura 
 
 Detalle en `CRITERIO_GEOMETRIA_JUSTIFICADA.md`.
 
+## PENDIENTE: cambiar la extensión instalada de Altair Inspire (anotado 2026-12-10)
+En esta PC sigue instalada la extensión vieja `%APPDATA%\Altair\Inspire2026\extensions\PMTVAAgentBridge\`. El repositorio ya usa el nombre nuevo `Agentic-Altair-Inspire\bridge_ext\AgenticInspireBridge\`.
+Antes de la próxima vez que se use Inspire, y **con Inspire cerrado**:
+1. Copia `bridge_ext\AgenticInspireBridge\` (`plugin.py` y `plugin.xml`) a `%APPDATA%\Altair\Inspire2026\extensions\AgenticInspireBridge\`.
+2. Mueve la carpeta vieja `PMTVAAgentBridge` a un respaldo, por ejemplo `extensions\_respaldo\`. No la borres hasta comprobar que la nueva funciona.
+3. Abre Inspire y verifica que el puente responda en `127.0.0.1:58201`. Si se recarga en vivo, usa `em.load('AgenticInspireBridge')`.
+4. Las variables `PMTVA_*` y el token `%TEMP%\pmtva_bridge.token` siguen aceptándose como respaldo, pero lo correcto ahora es `AGENTIC_INSPIRE_*`.
+5. Si algún proyecto (por ejemplo PMTVA) llama `em.load('PMTVAAgentBridge')`, cámbialo al nombre nuevo.
+Cuando esté hecho y verificado, borra esta sección de `CLAUDE.md` y de `AGENTS.md`.
+
 ## Problemas conocidos
 Revisa `Agentic-Solidworks/NOTAS_PRUEBAS_v3.md`, sección "Limitaciones pendientes", y `MEJORAS_FUTURAS.md`. Las unidades no son uniformes: algunas herramientas usan pulgadas o pies y otras metros o mm. Revisa el esquema de `tools/list` antes de llamar una herramienta.
 
