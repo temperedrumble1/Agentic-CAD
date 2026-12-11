@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<section name="Extension">
+  <entry name="name" value="PMTVAAgentBridge"/>
+  <entry name="script" value="plugin.py"/>
+  <entry name="author" value="PMTVA"/>
+  <entry name="description" value="Local JSON-RPC bridge inside hwx.exe"/>
+<entry name="minProductVersion" value="2022"/>
+  <entry name="autoLoad" value="true"/>
+  <entry name="supportedClient" value="Inspire"/>
+</section>

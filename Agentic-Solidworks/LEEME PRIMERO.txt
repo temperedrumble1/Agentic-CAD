@@ -1,0 +1,30 @@
+PUENTE SOLIDWORKS (Phase0Bridge): deja que una IA (Claude Code o Codex) maneje SolidWorks.
+
+Requisitos: Windows 10/11 x64, SolidWorks 2025 (probado en Premium 2025 SP2), .NET Framework 4.8.
+
+Pasos (en PowerShell, dentro de esta carpeta):
+1) .\setup.ps1 -InstallEmbeddedPython     (instala un Python propio en LocalAppData y compila el puente)
+   Si su SolidWorks no está en la ruta normal:  .\build.ps1 -InteropDirectory "<carpeta>\api\redist"
+2) .\start.ps1 -LaunchSolidWorks           (abre SolidWorks y arranca el puente; esperar a que cargue)
+3) Probar:
+   $py = Join-Path $env:LOCALAPPDATA 'Phase0SolidWorks\Python313\python.exe'
+   & $py .\mcp_server.py ping
+4) Conectarlo a la IA:
+   Claude Code:  claude mcp add solidworks -- "$py" "<ruta completa de esta carpeta>\mcp_server.py"
+   Codex:        codex mcp add solidworks -- "$py" "<ruta completa>\mcp_server.py"
+5) Para detenerlo:  & $py .\mcp_server.py stop
+
+Reglas de seguridad: el puente solo cierra documentos que él mismo abrió; no cierra SolidWorks.
+Si su SolidWorks es otra versión, recompilar con build.ps1 apuntando a sus DLL Interop.
+El README.md trae el detalle técnico (las rutas de ahí son de la PC original).
+
+HISTORIAL DE VERSIONES
+v1 (oct-2026)  Agentic-CAD original: controlador de SolidWorks + Flow Simulation (FlowWorker).
+v2 (17-nov)    Phase0Bridge (proyecto Dinámica): servidor MCP, piezas, ensambles, planos, Flow.
+v3 (18-nov)    ESTA. Agregado en el proyecto banda transportadora:
+               - assembly.add_mate: coincidente, concéntrico, paralelo, perpendicular, tangente, distancia, ángulo
+               - assembly.add_gear_mate: relación de engranes (ratio_num:ratio_den)
+               - assembly.list_faces / assembly.set_fixed
+               - motion.run: estudio de movimiento con motor rotatorio y video AVI (experimental)
+               - drawing.insert_model_dimensions / list_view_edges / add_dimension: cotas en planos
+               - límite de seguridad de documentos abiertos (Safety.cs)
