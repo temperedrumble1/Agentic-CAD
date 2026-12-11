@@ -3,6 +3,10 @@
 Si un agente tiene tiempo y permiso, debe resolver estas tareas en orden de prioridad. Al terminar una, márcala [x] y anótala en CHANGELOG.md.
 Si encuentras una tarea que el puente no puede hacer, agrégala aquí con la fecha y el caso de uso.
 
+## Complementos de SOLIDWORKS por integrar (inventario 2026-12-10)
+- [ ] Revisar `Agentic-Solidworks/COMPLEMENTOS_SOLIDWORKS.md`. Ahí están los complementos instalados, su prioridad y qué investigar antes de integrarlos. Hasta hoy solo se han usado CAM y Flow Simulation.
+- [ ] **CircuitWorks (interés prioritario del propietario):** meter sus propias placas PCB al sistema, revisar que quepan en la carcasa y estudiar su refrigeración con Flow Simulation.
+
 ## Alta prioridad (fallas conocidas)
 - [ ] **motion.run: generar el AVI y leer resultados.** `SaveToAVI` devuelve False, `SetTime` se queda en 0.25 s y la pose no cambia. Probar `Play()` antes del AVI, `study_type` 2 o 4, e `IMotionStudyResults`. Alternativa: exportar N cuadros PNG y unirlos con ffmpeg.
 - [ ] **Quitar las rutas fijas del proyecto en `Safety.cs`.** `close_discard` solo acepta `cad\R3` y `cad\R2\piezasB`. Debe aceptar el sandbox configurable.

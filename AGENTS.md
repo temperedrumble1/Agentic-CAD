@@ -69,6 +69,12 @@ Antes de la próxima vez que se use Inspire, y **con Inspire cerrado**:
 5. Si algún proyecto (por ejemplo PMTVA) llama `em.load('PMTVAAgentBridge')`, cámbialo al nombre nuevo.
 Cuando esté hecho y verificado, borra esta sección de `CLAUDE.md` y de `AGENTS.md`.
 
+## Mantener actualizado GitHub (solo el propietario)
+Este repositorio es público y está en GitHub. La copia de GitHub solo cambia cuando alguien la sube.
+Cada cierto tiempo, y siempre después de cambios importantes, el propietario debe hacer commit y push para que GitHub no quede atrasado.
+Antes de subir, revisa que no entren tokens, contraseñas, rutas con nombres de usuario ni datos de otros proyectos.
+Un agente solo hace push si el propietario se lo pide, y nunca con `--force`. Quien no sea propietario propone sus cambios con un fork o un pull request.
+
 ## Problemas conocidos
 Revisa `Agentic-Solidworks/NOTAS_PRUEBAS_v3.md`, sección "Limitaciones pendientes", y `MEJORAS_FUTURAS.md`. Las unidades no son uniformes: algunas herramientas usan pulgadas o pies y otras metros o mm. Revisa el esquema de `tools/list` antes de llamar una herramienta.
 
