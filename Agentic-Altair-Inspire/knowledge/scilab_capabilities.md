@@ -1,4 +1,4 @@
-# Scilab 2025.0.0 — Capacidades verificadas (PMTVA)
+# Scilab 2025.0.0 — Capacidades verificadas (proyecto anfitrión)
 
 Instalación: `C:\Program Files\scilab-2025.0.0` (winget `Scilab.Scilab`).
 Uso previsto: dinámica/control, máquina de estados, G5-LR screening, pre-HIL.
@@ -8,7 +8,7 @@ Uso previsto: dinámica/control, máquina de estados, G5-LR screening, pre-HIL.
   `WScilex-cli.exe`, NO `Scilex.exe`, que se cuelga esperando interacción).
 - **Opción obsoleta**: `-nwni` ya no es soportada en 2025.x. No la uses.
 - Si el script acaba sin `exit`, el proceso se queda en prompt `-->`: todo script
-  headless debe terminar en `exit`. El wrapper `tools/wrappers/pmtva_scilab.ps1`
+  headless debe terminar en `exit`. El wrapper `tools/wrappers/scilab.ps1`
   mata el proceso al timeout por si acaso.
 - Cadenas: comillas dobles internas se duplican (`""`), NO `\"` (el JSON incrustado
   necesita ese escape de Scilab).

@@ -24,7 +24,7 @@ que BLOQUEA el MainThread (y el bridge da timeout). Guardar SIEMPRE primero.
 """
 import os, json, traceback
 
-BACKUP = os.path.join(os.environ.get("TEMP", "."), "pmtva_model_backup.stmod")
+BACKUP = os.path.join(os.environ.get("TEMP", "."), "agentic_inspire_model_backup.stmod")
 OUT = os.path.join(os.environ.get("TEMP", "."), "new_doc_result.json")
 result = {"marker": "NEW_DOC", "backup": BACKUP}
 

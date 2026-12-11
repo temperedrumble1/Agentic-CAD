@@ -1,10 +1,10 @@
 # STALE — NO CARGAR (desactivado 2026-10-10, defecto D6)
 
-Esta carpeta contiene una versión **obsoleta** de la extensión `PMTVAAgentBridge`
+Esta carpeta contiene una versión **obsoleta** de la extensión `AgenticInspireBridge`
 (implementación antigua, `PORT=58200`, **sin** dispatcher de MainThread y con un
 **bloqueador de imports globales** `_Blocker` en `sys.meta_path`).
 
-- **Fuente CANÓNICA:** `C:\PMTVA\Agentic-CAD\Agentic-Altair-Inspire\bridge_ext\PMTVAAgentBridge\`
+- **Fuente CANÓNICA:** `<REPO>\bridge_ext\AgenticInspireBridge\`
   (puerto **58201**, dispatcher por MainThread, handlers `ping/state/exec/snapshot/shutdown`).
   Es la que la sesión funcional de Inspire carga realmente (log `stage=import`).
 - **Riesgo:** si esta copia obsoleta se cargara, registraría un servidor en 58200 y

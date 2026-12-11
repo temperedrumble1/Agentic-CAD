@@ -17,7 +17,7 @@
 # TEST7: RETURN TO AGENT reconcile
 #        PASS: /return -> AGENT_RESUMING -> AGENT_RUNNING; loop retoma.
 # TEST8: Inspire loses focus -> continues
-#        PASS por diseño: proceso en desktop dedicado (PMTVA-Agent), sin foco.
+#        PASS por diseño: proceso en desktop dedicado (AgenticInspire-Agent), sin foco.
 # TEST9: crash -> recovery
 #        PASS: circuit breaker abre y se recupera (loop_integration.json).
 # TEST10: act on non-Inspire -> rejected

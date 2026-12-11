@@ -14,8 +14,8 @@ FIX:
     minimo y, opcionalmente, que DIFIERA de hashes de estados previos).
 
 Uso:
-    import pmtva_capture
-    info = pmtva_capture.capture(r"...\\shot.png", fit=True,
+    import capture
+    info = capture.capture(r"...\\shot.png", fit=True,
                                  differ_from=[sha_del_estado_anterior])
     if info["ok"]:  ...  # imagen valida (y, si se pidió, distinta del estado previo)
 

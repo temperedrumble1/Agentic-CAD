@@ -21,6 +21,8 @@ SOLIDWORKS se toman de la instalación local; no se incluyen en el repositorio.
 | `AGENTIC_CAD_SANDBOX` | Sandbox de las pruebas en vivo | `pruebas_broker\cad\sandbox_puente` |
 | `ALTAIR_HOME` | Instalación de Altair | `C:\Program Files\Altair\2026` |
 | `ALTAIR_INSPIRE_EXEC`, `ALTAIR_PYTHON` | Ejecutable de Inspire y su Python | derivados de `ALTAIR_HOME` |
-| `PMTVA_BRIDGE_HOST`, `PMTVA_BRIDGE_PORT`, `PMTVA_BRIDGE_TOKEN_FILE` | Puente de Inspire | `127.0.0.1`, `58200`/`58201`, `%TEMP%\pmtva_bridge.token` |
+| `AGENTIC_INSPIRE_BRIDGE_HOST`, `AGENTIC_INSPIRE_BRIDGE_PORT`, `AGENTIC_INSPIRE_BRIDGE_TOKEN_FILE` | Puente de Inspire (se siguen aceptando los nombres antiguos `PMTVA_BRIDGE_*` como fallback) | `127.0.0.1`, `58200`/`58201`, `%TEMP%\agentic_inspire_bridge.token` (si no existe, se usa el antiguo `pmtva_bridge.token`) |
+| `AGENTIC_INSPIRE_ROOT`, `AGENTIC_INSPIRE_RUNS`, `AGENTIC_INSPIRE_REPO` | Raíz del workspace, evidencia y repo (antes `PMTVA_ROOT`/`PMTVA_RUNS`/`PMTVA_REPO`) | derivados de la ubicación del módulo |
+| `AGENTIC_INSPIRE_RPC_WAIT`, `_EXEC_LIMIT`, `_JOB_TTL`, `_JOB_EXPIRE_GRACE`, `_JOB_MAX` | Política de trabajos largos del puente (antes `PMTVA_*`) | `120`, `0`, `1800`, `600`, `500` |
 
 Los tokens nunca van en el código: se leen de la variable o de un archivo local excluido por `.gitignore`.

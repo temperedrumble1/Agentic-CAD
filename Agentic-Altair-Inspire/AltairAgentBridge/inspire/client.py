@@ -3,7 +3,9 @@ import os
 import json
 import socket
 
-STATE_FILE = os.path.join(os.environ.get("TEMP", "."), "pmtva_bridge.state.json")
+from ..envcompat import env, temp_file
+
+STATE_FILE = temp_file("agentic_inspire_bridge.state.json", "pmtva_bridge.state.json")
 
 
 def discover_port():
@@ -17,17 +19,17 @@ def discover_port():
 
 class BridgeClient:
     def __init__(self, host=None, port=None, token_file=None, timeout=300):
-        self.host = host or os.environ.get("PMTVA_BRIDGE_HOST", "127.0.0.1")
-        env_port = os.environ.get("PMTVA_BRIDGE_PORT")
+        self.host = host or env("AGENTIC_INSPIRE_BRIDGE_HOST", "PMTVA_BRIDGE_HOST", "127.0.0.1")
+        env_port = env("AGENTIC_INSPIRE_BRIDGE_PORT", "PMTVA_BRIDGE_PORT")
         if port is not None:
             self.port = int(port)
         elif env_port:
             self.port = int(env_port)
         else:
             self.port = discover_port() or 58201
-        self.token_file = token_file or os.environ.get(
-            "PMTVA_BRIDGE_TOKEN_FILE", os.path.join(os.environ.get("TEMP", "."), "pmtva_bridge.token")
-        )
+        self.token_file = token_file or env(
+            "AGENTIC_INSPIRE_BRIDGE_TOKEN_FILE", "PMTVA_BRIDGE_TOKEN_FILE"
+        ) or temp_file("agentic_inspire_bridge.token", "pmtva_bridge.token")
         self.timeout = timeout
 
     def _token(self):

@@ -11,9 +11,10 @@ try:
 except Exception:
     pass
 HOST="127.0.0.1"
-PORT=int(os.environ.get("PMTVA_BRIDGE_PORT","58200"))
-TOKEN_FILE=os.environ.get("PMTVA_BRIDGE_TOKEN_FILE", os.path.join(os.environ.get("TEMP","."),"pmtva_bridge.token"))
-LOG_FILE=os.environ.get("PMTVA_BRIDGE_LOG", os.path.join(os.environ.get("TEMP","."),"pmtva_bridge.log"))
+from .envcompat import env, temp_file
+PORT=int(env("AGENTIC_INSPIRE_BRIDGE_PORT","PMTVA_BRIDGE_PORT","58200"))
+TOKEN_FILE=env("AGENTIC_INSPIRE_BRIDGE_TOKEN_FILE","PMTVA_BRIDGE_TOKEN_FILE") or temp_file("agentic_inspire_bridge.token","pmtva_bridge.token")
+LOG_FILE=env("AGENTIC_INSPIRE_BRIDGE_LOG","PMTVA_BRIDGE_LOG") or os.path.join(os.environ.get("TEMP","."),"agentic_inspire_bridge.log")
 _server=None
 _EXEC_NS={}
 def _log(m):

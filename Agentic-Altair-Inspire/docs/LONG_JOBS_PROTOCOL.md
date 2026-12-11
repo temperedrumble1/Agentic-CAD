@@ -1,8 +1,8 @@
 # LONG_JOBS_PROTOCOL — Seguimiento de trabajos largos en el bridge de Inspire
 
 > `[IMP]`+`[TEST]` · 2026-10-10 · `proto=2`. Implementado en
-> `bridge_ext\PMTVAAgentBridge\plugin.py` (`127.0.0.1:58201`).
-> Evidencia: `C:\PMTVA\runs\live_acceptance\long_jobs_20261010_214809\REPORT.md`.
+> `bridge_ext\AgenticInspireBridge\plugin.py` (`127.0.0.1:58201`).
+> Evidencia: `<RUNS_ROOT>\live_acceptance\long_jobs_20261010_214809\REPORT.md`.
 
 ## Problema que resuelve
 
@@ -52,11 +52,11 @@ if not r["ok"] and r.get("code") == "job_timeout":
 
 | Constante | Env | Defecto | Significado |
 |---|---|---|---|
-| `RPC_WAIT` | `PMTVA_RPC_WAIT` | 120 s | Espera del cliente antes de `job_timeout` (no aborta el trabajo) |
-| `EXEC_LIMIT` | `PMTVA_EXEC_LIMIT` | 0 (off) | Techo de ejecución **informativo** (marca `over_limit`; no cancela) |
-| `JOB_TTL` | `PMTVA_JOB_TTL` | 1800 s | El resultado sobrevive este tiempo tras terminar |
-| `JOB_EXPIRE_GRACE` | `PMTVA_JOB_EXPIRE_GRACE` | 600 s | Se conserva el registro `expired` (distingue de `unknown`) |
-| `JOB_MAX` | `PMTVA_JOB_MAX` | 500 | Tope de registros retenidos |
+| `RPC_WAIT` | `AGENTIC_INSPIRE_RPC_WAIT` | 120 s | Espera del cliente antes de `job_timeout` (no aborta el trabajo) |
+| `EXEC_LIMIT` | `AGENTIC_INSPIRE_EXEC_LIMIT` | 0 (off) | Techo de ejecución **informativo** (marca `over_limit`; no cancela) |
+| `JOB_TTL` | `AGENTIC_INSPIRE_JOB_TTL` | 1800 s | El resultado sobrevive este tiempo tras terminar |
+| `JOB_EXPIRE_GRACE` | `AGENTIC_INSPIRE_JOB_EXPIRE_GRACE` | 600 s | Se conserva el registro `expired` (distingue de `unknown`) |
+| `JOB_MAX` | `AGENTIC_INSPIRE_JOB_MAX` | 500 | Tope de registros retenidos |
 
 - El resultado se retiene **hasta `JOB_TTL`** y es recuperable **varias veces** (no se consume).
 - El trabajo se ejecuta **exactamente una vez** por operación; la recuperación **nunca** reejecuta.
@@ -68,7 +68,7 @@ if not r["ok"] and r.get("code") == "job_timeout":
 ```python
 from hwx.inspire import gui
 em = gui.getExtensionManager()
-em.unload('PMTVAAgentBridge'); em.load('PMTVAAgentBridge')   # reconecta 58201, idempotente
+em.unload('AgenticInspireBridge'); em.load('AgenticInspireBridge')   # reconecta 58201, idempotente
 ```
 
 Verificado 2026-10-10: puerto 58201→58201, `ping.proto=2`, `unload`/`load` OK.

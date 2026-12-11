@@ -187,7 +187,7 @@ def launch_on_desktop(command, desktop_name, cwd=None, hidden=True,
 
 
 class Desktop:
-    def __init__(self, name="PMTVA-Agent"):
+    def __init__(self, name="AgenticInspire-Agent"):
         self.name = name
         self.hdesk = None
         self._old = None

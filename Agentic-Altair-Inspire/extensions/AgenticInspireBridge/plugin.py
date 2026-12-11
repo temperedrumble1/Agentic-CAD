@@ -1,9 +1,9 @@
-﻿"""PMTVAAgentBridge in-process JSON-RPC."""
+﻿"""AgenticInspireBridge in-process JSON-RPC."""
 import os, time
 
 def _mark_import():
     try:
-        _lf = os.environ.get("PMTVA_BRIDGE_LOG", os.path.join(os.environ.get("TEMP", "."), "pmtva_bridge.log"))
+        _lf = (os.environ.get("AGENTIC_INSPIRE_BRIDGE_LOG") or os.environ.get("PMTVA_BRIDGE_LOG") or os.path.join(os.environ.get("TEMP", "."), "agentic_inspire_bridge.log"))
         with open(_lf, "a", encoding="utf-8") as _f:
             _f.write("%s MARKER plugin.py imported pid=%s\n" % (time.strftime("%Y-%m-%dT%H:%M:%S"), os.getpid()))
     except Exception:
@@ -19,10 +19,13 @@ class _Blocker:
         return None
 if not any(getattr(f,"__class__",None).__name__=="_Blocker" for f in __import__("sys").meta_path):
     __import__("sys").meta_path.insert(0, _Blocker())
+def _tmpf(nuevo,viejo):
+    b=os.environ.get("TEMP","."); n=os.path.join(b,nuevo); v=os.path.join(b,viejo)
+    return v if (not os.path.exists(n) and os.path.exists(v)) else n
 HOST="127.0.0.1"
-PORT=int(os.environ.get("PMTVA_BRIDGE_PORT","58200"))
-TOKEN_FILE=os.environ.get("PMTVA_BRIDGE_TOKEN_FILE", os.path.join(os.environ.get("TEMP","."),"pmtva_bridge.token"))
-LOG_FILE=os.environ.get("PMTVA_BRIDGE_LOG", os.path.join(os.environ.get("TEMP","."),"pmtva_bridge.log"))
+PORT=int(os.environ.get("AGENTIC_INSPIRE_BRIDGE_PORT") or os.environ.get("PMTVA_BRIDGE_PORT") or "58200")
+TOKEN_FILE=(os.environ.get("AGENTIC_INSPIRE_BRIDGE_TOKEN_FILE") or os.environ.get("PMTVA_BRIDGE_TOKEN_FILE") or _tmpf("agentic_inspire_bridge.token","pmtva_bridge.token"))
+LOG_FILE=(os.environ.get("AGENTIC_INSPIRE_BRIDGE_LOG") or os.environ.get("PMTVA_BRIDGE_LOG") or os.path.join(os.environ.get("TEMP","."),"agentic_inspire_bridge.log"))
 _server=None
 _EXEC_NS={}
 def _log(m):

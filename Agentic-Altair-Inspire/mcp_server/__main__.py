@@ -14,13 +14,14 @@ try:
 except Exception as e:
     raise SystemExit(f"mcp not installed: {e}")
 
-mcp = FastMCP("pmtva-inspire")
+mcp = FastMCP("agentic-inspire")
 
 
 def _rpc(method, params=None, timeout=180):
-    host = os.environ.get("PMTVA_BRIDGE_HOST", "127.0.0.1")
-    port = int(os.environ.get("PMTVA_BRIDGE_PORT", "58200"))
-    token_path = os.environ.get("PMTVA_BRIDGE_TOKEN_FILE", os.path.join(os.environ.get("TEMP", "."), "pmtva_bridge.token"))
+    from AltairAgentBridge.envcompat import env, temp_file
+    host = env("AGENTIC_INSPIRE_BRIDGE_HOST", "PMTVA_BRIDGE_HOST", "127.0.0.1")
+    port = int(env("AGENTIC_INSPIRE_BRIDGE_PORT", "PMTVA_BRIDGE_PORT", "58200"))
+    token_path = env("AGENTIC_INSPIRE_BRIDGE_TOKEN_FILE", "PMTVA_BRIDGE_TOKEN_FILE") or temp_file("agentic_inspire_bridge.token", "pmtva_bridge.token")
     try:
         with open(token_path, "r", encoding="utf-8") as f:
             token = f.read().strip()

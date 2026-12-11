@@ -1,16 +1,16 @@
-# GUM/U95 con R + metRology 0.9.29.2 — Capacidades verificadas (PMTVA)
+# GUM/U95 con R + metRology 0.9.29.2 — Capacidades verificadas (proyecto anfitrión)
 
 Ruta R: `C:\Program Files\R\R-4.6.1`; paquetes en `%USERPROFILE%\R-libs`
 (ojo: la librería por defecto NO es escribible en esta máquina — siempre pasar
-`lib=...`/`lib.loc=...` o `PMTVA_RLIB`).
+`lib=...`/`lib.loc=...` o una variable de entorno propia del proyecto).
 
 Uso previsto: U95 según JCGM GUM LPUF + verificación Monte Carlo, para D-MET-001
 y cualquier medida con incertidumbre (MEAS-001/MEAS-002).
 
 ## Entrada verificada (2026-10-12)
-Wrapper: `tools\wrappers\pmtva_uncertainty.R`
+Wrapper: `tools\wrappers\uncertainty.R`
 ```
-Rscript pmtva_uncertainty.R --expr "x1+x2" --x "10,5" --u "0.1,0.05" --mc 20000
+Rscript uncertainty.R --expr "x1+x2" --x "10,5" --u "0.1,0.05" --mc 20000
 ```
 Emite SOLO un JSON por stdout con `y`, `u_comb`, `U95_gum`, contribuciones y,
 si se pidió `--mc`, el U95 por Monte Carlo + flag de concordancia al 5 %.

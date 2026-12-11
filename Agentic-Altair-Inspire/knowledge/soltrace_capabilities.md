@@ -1,6 +1,6 @@
-# SolTrace (NREL) v4.0.0-beta_v3 — Capacidades verificadas (PMTVA)
+# SolTrace (NREL) v4.0.0-beta_v3 — Capacidades verificadas (proyecto anfitrión)
 
-Instalación: `C:\PMTVA\tools\SolTrace\` (portable; bootstrap
+Instalación: `<TOOLS_ROOT>\SolTrace\` (portable; bootstrap
 `tools\fetch_tools.ps1`). Build **Embree CPU** correcta para esta PC (no NVIDIA).
 Ejecutables: `bin\SolTrace.exe` (GUI) y `bin\simdriver.exe` (batch).
 
@@ -12,7 +12,7 @@ Uso previsto: G2-O0/O1 (matriz Fresnel, spillage, mapa q″, errores de tracking
 - Acepta el formato clásico `.stinput` (ver ejemplos instalados en
   `share\SolTrace\assets\examples\*.stinput` — p. ej. `simple_test_case.stinput`).
 - Smoke: 10 000 rayos → 100 % trazados, sin pérdidas (`all_rays_traced:true`).
-- Wrapper: `tools\wrappers\pmtva_soltrace.py run <escena.stinput> [--rays N]
+- Wrapper: `tools\wrappers\soltrace.py run <escena.stinput> [--rays N]
   [--threads N] [--out <dir>]` — imprime SOLO JSON; chequeos: CSV existe,
   rayos lanzados == trazados, eventos CREATE/REFLECT consistentes.
   Tarjeta de precaución: el driver nativo es CPU (Embree); la presencia de
@@ -26,6 +26,6 @@ Uso previsto: G2-O0/O1 (matriz Fresnel, spillage, mapa q″, errores de tracking
   de rayos (SolTrace asume rayos equiponderados por defecto).
 
 ## NO hay todavía
-- Escena óptica PMTVA real (matriz 2×2 Fresnel con pitch 350.91 mm y envelope
+- Escena óptica real del proyecto anfitrión (matriz 2×2 Fresnel con pitch 350.91 mm y envelope
   345.91×345.91×2 mm ¿a confirmar por proveedor; HOLD del maestro). Cuando haya
-  CAD/STEP del proveedor o escena proxy explícita, se construye `pmtva_o1_*.sun/.stinput`.
+  CAD/STEP del proveedor o escena proxy explícita, se construye `o1_*.sun/.stinput`.

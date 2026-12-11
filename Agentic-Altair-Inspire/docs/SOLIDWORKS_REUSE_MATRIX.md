@@ -15,8 +15,8 @@ si el patrón está respaldado por un artefacto en el repo SolidWorks.
 | 2 | Idempotencia / no reejecutar | `automation/arsenal/transaction.py` (`SKIPPED_IDEMPOTENT`) | No repetir una operación con efectos secundarios | `test_transaction.py` | Bridge `plugin.py` `_call_main`: en timeout **NO** reejecuta (ya existía); guardas `parts_pre==0` en `p4_setup.py` |
 | 3 | Estado/evidencia escrito atómicamente | `AGENTS.md`+`*.cs` (temp+Replace) | Escribir la salida a **archivo** para jobs largos | `artifacts/...run.json` | Plantillas escriben JSON a archivo (`new_doc.py`, `gd_validate.py`) |
 | 4 | Procedencia / run IDs | `checkpoints/*/manifest.json` (transaction_id, sha256, parent) | Cada artefacto ligado a un `run_id` y a su fuente | checkpoints | `gd_validate.py`: `run_id` + `validate_result.json` con bloque `provenance` |
-| 5 | Watchdog / timeout acotado | `invoke-controller-bounded.ps1` (`TimeoutSeconds`, `taskkill`) | Timeout explícito + finalización tardía detectada | script | Bridge: timeout fijo 120 s + `job_late_done` en `%TEMP%\pmtva_bridge_plugin.log` |
-| 6 | Attach-only + no duplicar proceso | `NativeR14Session.cs` (gate de PID ROT, 1 instancia) | Reconectar a la instancia viva por PID, no abrir otra | R14Session | `bridge_ext/plugin.py`: `%TEMP%\pmtva_bridge.state.json` (pid/port) + `_reap_prior` |
+| 5 | Watchdog / timeout acotado | `invoke-controller-bounded.ps1` (`TimeoutSeconds`, `taskkill`) | Timeout explícito + finalización tardía detectada | script | Bridge: timeout fijo 120 s + `job_late_done` en `%TEMP%\agentic_inspire_bridge_plugin.log` |
+| 6 | Attach-only + no duplicar proceso | `NativeR14Session.cs` (gate de PID ROT, 1 instancia) | Reconectar a la instancia viva por PID, no abrir otra | R14Session | `bridge_ext/plugin.py`: `%TEMP%\agentic_inspire_bridge.state.json` (pid/port) + `_reap_prior` |
 | 7 | V&V / comparación con referencia | `evaluate-nafems.ps1`, `RunStatic1MeshConvergence.cs` | Verificar con fuente independiente, no con la propia ejecución | `artifacts/cad-live-probe/*.json` | `gd_validate.py` cruza 3 fuentes (masa, `optiAnalysis.out`, `topoOpt.out`) |
 | 8 | `creation: clean vs rerun_preconfigured` | `automation/schemas/simulation-study.schema.json` | Distinguir estudio **nuevo** de uno **reejecutado** | `test_contracts.py` | `new_doc.py` (modelo nuevo) vs reproducción sobre modelo existente |
 | 9 | Checkpoint antes de transacción | `checkpoints/checkpoint-*` | Guardar estado recuperable antes de mutar | checkpoints | `new_doc.py`: `model.save(backup)` **antes** de `newModel()` |
@@ -42,7 +42,7 @@ a los patrones arriba (que se apoyan en código y tests presentes).
 
 ## Hallazgos medidos del COM de SolidWorks 2025 (2026-10-15)
 
-Sonda y build reales del paquete `PMTVA_CAD\M-LP0\HW101_CondensateReceiver\cad`
+Sonda y build reales del paquete CAD de ejemplo del proyecto anfitrión
 (SW2025, `win32com` en el Python del sistema; typelib `{83A33D31-...}`, major 33).
 Verificados en vivo, no inferidos:
 

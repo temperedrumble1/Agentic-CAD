@@ -1,16 +1,16 @@
-"""Resolución CENTRALIZADA de rutas del proyecto PMTVA (corrige defecto D2).
+"""Resolución CENTRALIZADA de rutas del workspace (corrige defecto D2).
 
 REGLA ÚNICA (determinista, independiente del cwd):
-    WORKSPACE_ROOT = PMTVA_ROOT (env) o la raíz del workspace derivada de este archivo
-    RUNS_ROOT      = PMTVA_RUNS (env) o WORKSPACE_ROOT/runs
+    WORKSPACE_ROOT = AGENTIC_INSPIRE_ROOT (env; antes PMTVA_ROOT) o la raíz del workspace derivada de este archivo
+    RUNS_ROOT      = AGENTIC_INSPIRE_RUNS (env; antes PMTVA_RUNS) o WORKSPACE_ROOT/runs
     LIVE_ACCEPTANCE= RUNS_ROOT/live_acceptance
 
 Layout de referencia:
-    <WORKSPACE_ROOT>/Agentic-CAD/Agentic-Altair-Inspire/pmtva_paths.py   (este archivo)
+    <WORKSPACE_ROOT>/Agentic-CAD/Agentic-Altair-Inspire/workspace_paths.py   (este archivo)
     <WORKSPACE_ROOT>/Agentic-CAD/Agentic-Altair-Inspire/...  (repo)
     <WORKSPACE_ROOT>/runs/live_acceptance/<mision>/          (evidencia real)
 
-Por qué: la evidencia real vive en `C:\\PMTVA\\runs` (fuera del repo), pero algunos
+Por qué: la evidencia real vive en `<RUNS_ROOT>` (fuera del repo), pero algunos
 documentos/plantillas usaban rutas relativas al repo -> dependían del cwd y no
 resolvían a los artefactos reales. Con este módulo la ruta se resuelve SIEMPRE igual,
 se invoque desde donde se invoque.
@@ -24,11 +24,16 @@ import os
 from pathlib import Path
 
 _FILE = Path(__file__).resolve()
-REPO_ROOT = Path(os.environ.get("PMTVA_REPO") or _FILE.parent)
+def _env(nuevo, viejo):
+    """Variable AGENTIC_INSPIRE_* con fallback a la antigua PMTVA_*."""
+    return os.environ.get(nuevo) or os.environ.get(viejo)
+
+
+REPO_ROOT = Path(_env("AGENTIC_INSPIRE_REPO", "PMTVA_REPO") or _FILE.parent)
 
 
 def _derive_workspace_root():
-    env = os.environ.get("PMTVA_ROOT")
+    env = _env("AGENTIC_INSPIRE_ROOT", "PMTVA_ROOT")
     if env:
         return Path(env).resolve()
     # Este archivo está en la raíz del repo (<WS>/Agentic-CAD/Agentic-Altair-Inspire).
@@ -41,7 +46,7 @@ def _derive_workspace_root():
 
 
 WORKSPACE_ROOT = _derive_workspace_root()
-RUNS_ROOT = Path(os.environ.get("PMTVA_RUNS") or (WORKSPACE_ROOT / "runs"))
+RUNS_ROOT = Path(_env("AGENTIC_INSPIRE_RUNS", "PMTVA_RUNS") or (WORKSPACE_ROOT / "runs"))
 LIVE_ACCEPTANCE = RUNS_ROOT / "live_acceptance"
 REPO_RUNS = REPO_ROOT / "runs"
 

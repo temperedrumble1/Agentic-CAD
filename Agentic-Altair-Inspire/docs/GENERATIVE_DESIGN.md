@@ -2,8 +2,8 @@
 
 Estado: **`[IMP]` + `[TEST]`** (optimización topológica + verificación estructural
 reproducidas y verificadas el 2026-10-10). Evidencia (rutas absolutas, fuera del
-árbol del repo): `C:\PMTVA\runs\live_acceptance\generative_design_20261010_1733\`
-(ensayo original) y `C:\PMTVA\runs\live_acceptance\mission_20261010_audit\`
+árbol del repo): `<RUNS_ROOT>\live_acceptance\generative_design_20261010_1733\`
+(ensayo original) y `<RUNS_ROOT>\live_acceptance\mission_20261010_audit\`
 (reproducción **no destructiva** E2E del 2026-10-10, con `new_doc`/`gd_validate`).
 Regla: documentado ≠ implementado ≠ probado.
 
@@ -23,8 +23,8 @@ Launcher validado (PowerShell):
 ```
 
 - La extensión del bridge vive en
-  `%APPDATA%\Altair\Inspire2026\extensions\PMTVAAgentBridge\plugin.py`
-  (fuente versionada: `bridge_ext/PMTVAAgentBridge/plugin.py`).
+  `%APPDATA%\Altair\Inspire2026\extensions\AgenticInspireBridge\plugin.py`
+  (fuente versionada: `bridge_ext/AgenticInspireBridge/plugin.py`).
   **No reescribir** el bridge funcional.
 - Cadena: `plugin.py` crea un `_Dispatcher(QObject)` en el **MainThread** y una
   señal `_wake` despachada con `Qt.ConnectionType.QueuedConnection`; una hebra
@@ -47,8 +47,8 @@ Launcher validado (PowerShell):
   reasigna `result`, devuelve el valor anterior cacheado.
 - **`snapshot`** → `hwx.inspire.gui.saveSnapShot(path)`. ⚠️ Captura el BUFFER CACHEADO:
   sin `redrawView()` previo devuelve el frame **anterior** (obsoleto). Handler corregido
-  para redibujar (D1, 2026-10-10); para capturas por script: `templates/snapshot.py` / `pmtva_capture.py`.
-- **Log:** `%TEMP%\pmtva_bridge_plugin.log`. **Estado:** `%TEMP%\pmtva_bridge.state.json`.
+  para redibujar (D1, 2026-10-10); para capturas por script: `templates/snapshot.py` / `capture.py`.
+- **Log:** `%TEMP%\agentic_inspire_bridge_plugin.log`. **Estado:** `%TEMP%\agentic_inspire_bridge.state.json`.
 
 ### Patrón para jobs > 120 s (timeout fijo del bridge)
 1. En el `exec`, al terminar, **escribir el resultado a un archivo** (JSON).
@@ -160,7 +160,7 @@ except Exception as e:
    (`switchToOptimizedParts` / `switchToDesignParts`).
 4. **Verificar** (§4).
 5. **Evidencia**: captura visual **válida** con `templates/snapshot.py`
-   (`pmtva_capture.py`: redibuja antes de capturar y valida; NO usar `saveSnapShot`
+   (`capture.py`: redibuja antes de capturar y valida; NO usar `saveSnapShot`
    crudo, que devuelve imágenes obsoletas — D1), JSON de métricas, y los `.out`
    del solver:
    - optimización: `Documents\Altair\2026\Inspire\optimization\<run>\topoOpt.out`
@@ -254,7 +254,7 @@ análisis (`...\Inspire\analysis\<run>...\optiAnalysis.out`) y comprobar:
 | B5 | Reproducir el estudio en un **modelo nuevo** sin destruir el actual | **PASS** | `templates/new_doc.py` (backup+`newModel`) + `restore_doc.py`; E2E en `mission_20261010_audit` (§7) |
 | B6 | Artefactos de evidencia consistentes sobre la reducción de masa | **FAIL (documentado)** | `run2_result.json`/`postrun_result.json` dan `0.0%`; usar `verify*.json`/`density_scan.json` (§3) |
 | B7 | Validador fail-closed (masa + reanálisis + solver) con `run_id`/procedencia | **PASS** | `templates/gd_validate.py` → `verdict=PASS` (10/10 checks) |
-| B8 | Snapshots como evidencia visual del modelo | **PASS (corregido, D1)** | Causa: `saveSnapShot` captura el buffer cacheado → sin redraw repite el frame previo. Fix: `redrawView()` antes de capturar (`templates/snapshot.py`/`pmtva_capture.py`). Verificado: vacío vs bloque → SHA y dimensión distintos, 26.9% píxeles y B no vacío (`reliability_20261010`) |
+| B8 | Snapshots como evidencia visual del modelo | **PASS (corregido, D1)** | Causa: `saveSnapShot` captura el buffer cacheado → sin redraw repite el frame previo. Fix: `redrawView()` antes de capturar (`templates/snapshot.py`/`capture.py`). Verificado: vacío vs bloque → SHA y dimensión distintos, 26.9% píxeles y B no vacío (`reliability_20261010`) |
 
 ---
 
@@ -300,7 +300,7 @@ releases»). Por tanto «no destructivo» = **respaldar → resetear → restaur
 3. `templates/restore_doc.py`: `inspire.openFile(BACKUP)` restaura el estado
    previo (verificado: `parts`/`mass` idénticos a antes).
 
-**Evidencia E2E no destructiva** (`C:\PMTVA\runs\live_acceptance\mission_20261010_audit\`):
+**Evidencia E2E no destructiva** (`<RUNS_ROOT>\live_acceptance\mission_20261010_audit\`):
 `e2e_new_doc_result.json` (parts_before=1→0, backup 10.3 MB), `p4_setup_result.json`
 (DesignSpace 5.76 kg), `p4_run_result.json` (SUCCESS, −72.71%), `e2e_gd_validate_result.json`
 (`verdict=PASS`), `e2e_restore_doc_result.json` (parts_after=1, mass 5.76). Estado

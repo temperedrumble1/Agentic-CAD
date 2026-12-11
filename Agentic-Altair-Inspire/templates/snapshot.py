@@ -1,11 +1,11 @@
 """Template SNAPSHOT — captura visual FIABLE del viewport (corrige D1).
 
 Sustituye a la llamada cruda `gui.saveSnapShot(path)` (que devuelve imágenes
-obsoletas por caché de buffer, ver `pmtva_capture.py`). Fuerza `redrawView`
+obsoletas por caché de buffer, ver `capture.py`). Fuerza `redrawView`
 (y opcional `fitView`) antes de capturar y VALIDA la imagen.
 
-Parámetros (JSON) — se leen de la ruta en env `PMTVA_SNAP_PARAMS` o, por defecto,
-`%TEMP%\\pmtva_snap_params.json`:
+Parámetros (JSON) — se leen de la ruta en env `AGENTIC_INSPIRE_SNAP_PARAMS` (o la antigua `PMTVA_SNAP_PARAMS`) o, por defecto,
+`%TEMP%\\agentic_inspire_snap_params.json`:
     {
       "path": "C:/ruta/salida.png",   # OBLIGATORIO
       "fit": true,                     # encuadrar objetos (default true)
@@ -21,17 +21,18 @@ import os
 import sys
 import traceback
 
-REPO = r"C:\PMTVA\Agentic-CAD\Agentic-Altair-Inspire"
+REPO = (os.environ.get("AGENTIC_INSPIRE_REPO") or os.environ.get("PMTVA_REPO")
+        or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-PARAMS_FILE = os.environ.get("PMTVA_SNAP_PARAMS") or os.path.join(
-    os.environ.get("TEMP", "."), "pmtva_snap_params.json")
+PARAMS_FILE = os.environ.get("AGENTIC_INSPIRE_SNAP_PARAMS") or os.environ.get("PMTVA_SNAP_PARAMS") or os.path.join(
+    os.environ.get("TEMP", "."), "agentic_inspire_snap_params.json")
 
 result = {"marker": "SNAPSHOT", "params_file": PARAMS_FILE}
 
 try:
-    import pmtva_capture as _cap
+    import capture as _cap
 
     params = {}
     if os.path.exists(PARAMS_FILE):

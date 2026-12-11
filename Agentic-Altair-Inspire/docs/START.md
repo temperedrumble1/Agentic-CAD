@@ -15,7 +15,7 @@
    & "C:\Program Files\Altair\2026\Inspire2026\hwx\bin\win64\ExecWinEnvInsp.exe" `
      -c Inspire -v Inspire2026 -ef Insp.env -ex hwx.exe -l es_MX
    ```
-   (carga la extensión `PMTVAAgentBridge/plugin.py` desde
+   (carga la extensión `AgenticInspireBridge/plugin.py` desde
    `%APPDATA%\Altair\Inspire2026\extensions\`).
 2. El bridge queda escuchando en `127.0.0.1:58201` (token `TOK1`).
 3. Verificar con el cliente RPC:

@@ -28,12 +28,13 @@ Contrato: dejar la salida en `result`.
 import os, json, re, sys, traceback
 
 # --- rutas de evidencia centralizadas (independientes del cwd) ---
-_REPO = os.environ.get("PMTVA_REPO") or r"C:\PMTVA\Agentic-CAD\Agentic-Altair-Inspire"
+_REPO = (os.environ.get("AGENTIC_INSPIRE_REPO") or os.environ.get("PMTVA_REPO")
+         or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
-import pmtva_paths  # noqa: E402
+import workspace_paths  # noqa: E402
 
-EVIDENCE_DIR = str(pmtva_paths.mission_dir("gd_validate"))
+EVIDENCE_DIR = str(workspace_paths.mission_dir("gd_validate"))
 _ALT = os.path.join(os.path.expanduser("~"), "Documents", "Altair", "2026", "Inspire")
 OPT_DIR = os.path.join(_ALT, "optimization")
 ANA_DIR = os.path.join(_ALT, "analysis")

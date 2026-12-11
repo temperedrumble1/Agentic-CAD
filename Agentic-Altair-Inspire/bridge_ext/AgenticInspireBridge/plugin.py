@@ -13,11 +13,22 @@ repo = os.path.abspath(repo)
 if repo not in sys.path:
     sys.path.insert(0, repo)
 
-LOG_PATH = os.path.join(os.environ.get('TEMP', '.'), 'pmtva_bridge_plugin.log')
+def _env(nuevo, viejo, defecto=None):
+    """Variable AGENTIC_INSPIRE_* con fallback a la antigua PMTVA_*."""
+    return os.environ.get(nuevo) or os.environ.get(viejo) or defecto
+
+
+def _temp_file(nuevo, viejo):
+    """Archivo en %TEMP%: el nuevo; si no existe y el viejo si, el viejo (compat)."""
+    base = os.environ.get('TEMP', '.')
+    n, v = os.path.join(base, nuevo), os.path.join(base, viejo)
+    return v if (not os.path.exists(n) and os.path.exists(v)) else n
+
+LOG_PATH = os.path.join(os.environ.get('TEMP', '.'), 'agentic_inspire_bridge_plugin.log')
 _SELF_FILE = globals().get('__file__') or '<plugin>'
-STATE_PATH = os.path.join(os.environ.get('TEMP', '.'), 'pmtva_bridge.state.json')
+STATE_PATH = os.path.join(os.environ.get('TEMP', '.'), 'agentic_inspire_bridge.state.json')
 HOST = '127.0.0.1'
-BASE_PORT = int(os.environ.get('PMTVA_BRIDGE_PORT', '58201'))
+BASE_PORT = int(_env('AGENTIC_INSPIRE_BRIDGE_PORT', 'PMTVA_BRIDGE_PORT', '58201'))
 
 # --- Long-job policy (Fase 2). All values are overridable at runtime via the
 # --- 'job_config' handler and at load time via environment variables.
@@ -32,11 +43,11 @@ BASE_PORT = int(os.environ.get('PMTVA_BRIDGE_PORT', '58201'))
 # JOB_EXPIRE_GRACE: how long the (result-less) expired record is kept so an
 # expired id stays distinguishable from an unknown one.
 # JOB_MAX: hard cap on retained job records (oldest finished are dropped).
-RPC_WAIT_DEFAULT = float(os.environ.get('PMTVA_RPC_WAIT', '120'))
-EXEC_LIMIT = float(os.environ.get('PMTVA_EXEC_LIMIT', '0'))
-JOB_TTL = float(os.environ.get('PMTVA_JOB_TTL', '1800'))
-JOB_EXPIRE_GRACE = float(os.environ.get('PMTVA_JOB_EXPIRE_GRACE', '600'))
-JOB_MAX = int(os.environ.get('PMTVA_JOB_MAX', '500'))
+RPC_WAIT_DEFAULT = float(_env('AGENTIC_INSPIRE_RPC_WAIT', 'PMTVA_RPC_WAIT', '120'))
+EXEC_LIMIT = float(_env('AGENTIC_INSPIRE_EXEC_LIMIT', 'PMTVA_EXEC_LIMIT', '0'))
+JOB_TTL = float(_env('AGENTIC_INSPIRE_JOB_TTL', 'PMTVA_JOB_TTL', '1800'))
+JOB_EXPIRE_GRACE = float(_env('AGENTIC_INSPIRE_JOB_EXPIRE_GRACE', 'PMTVA_JOB_EXPIRE_GRACE', '600'))
+JOB_MAX = int(_env('AGENTIC_INSPIRE_JOB_MAX', 'PMTVA_JOB_MAX', '500'))
 
 PROTO_VERSION = 2
 
@@ -52,7 +63,7 @@ def _log(stage, msg):
 
 def _token():
     try:
-        fp = os.environ.get('PMTVA_BRIDGE_TOKEN_FILE') or os.path.join(os.environ.get('TEMP', '.'), 'pmtva_bridge.token')
+        fp = _env('AGENTIC_INSPIRE_BRIDGE_TOKEN_FILE', 'PMTVA_BRIDGE_TOKEN_FILE') or _temp_file('agentic_inspire_bridge.token', 'pmtva_bridge.token')
         with open(fp) as f:
             return f.read().strip()
     except Exception:
@@ -545,7 +556,7 @@ def _make_handle(s, stop, port):
 def _get_prev_handle():
     for mod in (_safe_hwx(), sys):
         try:
-            h = getattr(mod, '__pmtva_bridge__', None)
+            h = getattr(mod, '__agentic_inspire_bridge__', None)
             if h:
                 return h
         except Exception:
@@ -558,7 +569,7 @@ def _store_handle(handle):
         if mod is None:
             continue
         try:
-            setattr(mod, '__pmtva_bridge__', handle)
+            setattr(mod, '__agentic_inspire_bridge__', handle)
         except Exception:
             pass
 
@@ -568,8 +579,8 @@ def _clear_handle(handle):
         if mod is None:
             continue
         try:
-            if getattr(mod, '__pmtva_bridge__', None) is handle:
-                delattr(mod, '__pmtva_bridge__')
+            if getattr(mod, '__agentic_inspire_bridge__', None) is handle:
+                delattr(mod, '__agentic_inspire_bridge__')
         except Exception:
             pass
 

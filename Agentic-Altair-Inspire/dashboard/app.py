@@ -24,7 +24,7 @@ sys.path.insert(0, str(BASE))
 
 from AltairAgentBridge import control  # noqa: E402
 
-app = FastAPI(title="PMTVA Inspire Agent Dashboard")
+app = FastAPI(title="Agentic Inspire Agent Dashboard")
 
 RUNS = BASE / "runs"
 LOGS = RUNS / "logs"

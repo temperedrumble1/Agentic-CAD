@@ -8,6 +8,6 @@
 - ping/exec/state verificados.
 
 ## Logs
-- %TEMP%\pmtva_bridge.log
+- %TEMP%\agentic_inspire_bridge.log
 - runs/logs/*.jsonl
 - runs/audit/*.json

@@ -1,9 +1,9 @@
 [project]
-name = "pmtva-inspire-mcp"
+name = "agentic-inspire-mcp"
 version = "0.1.0"
-description = "MCP server for PMTVA Altair Inspire runtime"
+description = "MCP server for Altair Inspire runtime"
 requires-python = ">=3.10"
 dependencies = ["mcp>=1.2.0"]
 
 [project.scripts]
-pmtva-inspire-mcp = "mcp_server.__main__:mcp.run"
+agentic-inspire-mcp = "mcp_server.__main__:mcp.run"

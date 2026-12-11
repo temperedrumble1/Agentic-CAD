@@ -16,7 +16,7 @@ install_guards()
 
 
 def run_batch_script(script_code, cwd=None, timeout=None, use_rs=True):
-    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".py", prefix="pmtva_batch_", delete=False, encoding="utf-8")
+    tmp = tempfile.NamedTemporaryFile(mode="w", suffix=".py", prefix="agentic_inspire_batch_", delete=False, encoding="utf-8")
     script_path = tmp.name
     try:
         tmp.write(script_code)

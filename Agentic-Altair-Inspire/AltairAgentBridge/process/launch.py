@@ -20,7 +20,7 @@ EXEC_ENV = os.environ.get("ALTAIR_INSPIRE_EXEC", os.path.join(ALTAIR_HOME, r"Ins
 ALT_PY = os.environ.get("ALTAIR_PYTHON", os.path.join(ALTAIR_HOME, r"common\python\python3.10\win64\python.exe"))
 
 
-def launch_interactive(desktop_name="PMTVA-Agent", use_hidden=True, cwd=None):
+def launch_interactive(desktop_name="AgenticInspire-Agent", use_hidden=True, cwd=None):
     cmd = [HWX_EXE, "-c", "Inspire", "-v", "Inspire2026", "-ef", "Insp.env",
            "-ex", "hwx.exe", "-l", "es_MX"]
     if cwd is None:

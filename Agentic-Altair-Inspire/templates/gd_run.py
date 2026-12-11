@@ -7,7 +7,7 @@ reduccion de masa. Ejecutar via bridge:
 
 IMPORTANTE: el run tarda ~140 s > timeout fijo del bridge (120 s). El bridge NO
 re-ejecuta; el job termina y se detecta por `job_late_done` en
-%TEMP%\\pmtva_bridge_plugin.log. La salida se escribe a archivo al terminar.
+%TEMP%\\agentic_inspire_bridge_plugin.log. La salida se escribe a archivo al terminar.
 
 Contrato: dejar la salida en `result`.
 """

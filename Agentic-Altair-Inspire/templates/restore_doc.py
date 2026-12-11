@@ -11,7 +11,7 @@ Uso vía bridge:
 """
 import os, json, traceback
 
-BACKUP = os.path.join(os.environ.get("TEMP", "."), "pmtva_model_backup.stmod")
+BACKUP = os.path.join(os.environ.get("TEMP", "."), "agentic_inspire_model_backup.stmod")
 result = {"marker": "RESTORE_DOC", "backup": BACKUP, "backup_exists": os.path.exists(BACKUP)}
 
 try:
